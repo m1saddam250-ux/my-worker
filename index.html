@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام إدارة بطاقات التعريف</title>
+<style>
+body{font-family:Tahoma,Arial;background:#f1f5f9;color:#17324d;margin:0}header{background:#12365a;color:white;padding:18px;text-align:center}main{max-width:1000px;margin:20px auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 15px #1233}label{display:block;font-size:13px;margin:8px 0 4px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd6e0;border-radius:7px}button{padding:10px 14px;margin:8px 4px 0 0;border:0;border-radius:7px;background:#12365a;color:white}button.alt{background:#0d9488}.card{border:2px solid #abc;border-radius:12px;padding:15px;background:linear-gradient(120deg,#fff,#e8f4f1);min-height:230px}.card h3{text-align:center;background:#12365a;color:white;padding:10px}.warn{text-align:center;color:#b42318;font-weight:bold;font-size:12px}img{width:95px;height:115px;object-fit:cover;float:right;margin-left:12px}table{width:100%;font-size:13px;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:right}@media(max-width:700px){main{grid-template-columns:1fr}}@media print{header,.form,.records,.no-print{display:none!important}main{display:block}.box{box-shadow:none}.card{width:90mm;height:55mm}}
+</style>
+<header><h2>نظام إدارة بطاقات التعريف</h2><span>نموذج تجريبي غير حكومي</span></header>
+<main><section class="box form"><h3>بيانات البطاقة</h3><form id="f">
+<label>رقم البطاقة *</label><input id="num" required>
+<label>الاسم الكامل *</label><input id="name" required>
+<label>الجهة / المؤسسة</label><input id="org">
+<label>المسمى الوظيفي</label><input id="job">
+<label>تاريخ الإصدار</label><input id="issue" type="date">
+<label>تاريخ الانتهاء</label><input id="expiry" type="date">
+<label>الصورة الشخصية</label><input id="photo" type="file" accept="image/*">
+<button class="alt">حفظ</button><button type="button" onclick="print()">طباعة</button><button type="reset" onclick="clearPreview()">جديد</button></form>
+<p>الحفظ محلي على هذا المتصفح فقط؛ لا تُدخل بيانات حقيقية أو حساسة.</p></section>
+<section class="box"><h3>معاينة البطاقة</h3><div class="card"><h3 id="corg">اسم المؤسسة</h3><img id="cphoto"><p>رقم البطاقة: <b id="cnum">—</b></p><p>الاسم: <b id="cname">—</b></p><p>الوظيفة: <b id="cjob">—</b></p><p>الإصدار: <b id="cissue">—</b></p><p>الانتهاء: <b id="cexpiry">—</b></p><div class="warn">غير حكومية — للاستخدام التجريبي فقط</div></div>
+<div class="records"><h3>السجلات</h3><input id="q" placeholder="بحث بالاسم أو الرقم" oninput="render()"><button onclick="backup()">تصدير نسخة</button><input id="imp" type="file" accept=".json" onchange="restore(event)"><table><tbody id="rows"></tbody></table></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let photoData="";
+const keys=['num','name','org','job','issue','expiry'];
+function data(){return JSON.parse(localStorage.getItem('demoCards')||'[]')}
+function save(a){localStorage.setItem('demoCards',JSON.stringify(a))}
+function preview(){ $('cnum').textContent=$('num').value||'—';$('cname').textContent=$('name').value||'—';$('corg').textContent=$('org').value||'اسم المؤسسة';$('cjob').textContent=$('job').value||'—';$('cissue').textContent=$('issue').value||'—';$('cexpiry').textContent=$('expiry').value||'—';$('cphoto').src=photoData}
+keys.forEach(k=>$(k).addEventListener('input',preview));
+$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('الحد الأقصى للصورة 2MB');return}let r=new FileReader();r.onload=()=>{photoData=r.result;preview()};r.readAsDataURL(f)});
+$('f').addEventListener('submit',e=>{e.preventDefault();let d={};keys.forEach(k=>d[k]=$(k).value.trim());d.photo=photoData;let a=data();if(a.some(x=>x.num===d.num)){alert('رقم البطاقة موجود مسبقاً');return}a.push(d);save(a);render();alert('تم الحفظ محلياً')});
+function render(){let q=$('q').value.toLowerCase();$('rows').innerHTML=data().filter(x=>(x.num+x.name).toLowerCase().includes(q)).map(x=>'<tr><td>'+esc(x.num)+' — '+esc(x.name)+'</td><td><button onclick="loadCard(\''+encodeURIComponent(x.num)+'\')">عرض</button><button onclick="removeCard(\''+encodeURIComponent(x.num)+'\')">حذف</button></td></tr>').join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadCard(n){let x=data().find(v=>v.num===decodeURIComponent(n));keys.forEach(k=>$(k).value=x[k]||'');photoData=x.photo||'';preview()}
+function removeCard(n){if(confirm('حذف السجل؟')){save(data().filter(x=>x.num!==decodeURIComponent(n)));render()}}
+function clearPreview(){photoData='';setTimeout(preview,0)}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));a.href=u;a.download='cards-backup.json';a.click();URL.revokeObjectURL(u)}
+function restore(e){let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v))throw 0;save(v);render()}catch{alert('ملف غير صالح')}};r.readAsText(e.target.files[0])}
+preview();render();
+</script></html>
