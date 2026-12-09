@@ -13,7 +13,7 @@
 <h3>الدخول إلى النظام السحابي</h3><div class="status">أنشئ حساباً جديداً أو سجّل الدخول للوصول إلى بطاقاتك من أجهزتك.</div>
 <label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>
 <label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required>
-<button id="signIn">تسجيل الدخول</button><button id="signUp" class="alt">إنشاء حساب</button>
+<button type="button" id="signIn">تسجيل الدخول</button><button type="button" id="signUp" class="alt">إنشاء حساب</button>
 <p id="authMsg" role="status"></p>
 </section>
 <section id="app" class="hidden">
@@ -33,7 +33,8 @@
 <div class="records"><h3>سجلاتي السحابية</h3><input id="q" placeholder="بحث بالاسم أو الرقم"><button id="refresh">تحديث</button><table><tbody id="rows"></tbody></table></div></section>
 </main></section>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+try {
+const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
 const SUPABASE_URL='https://iobyvprmasumbhmpwwda.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvYnl2cHJtYXN1bWJobXB3d2RhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzM5NzUsImV4cCI6MjExMjM0OTk3NX0.VitPn1iTtHyHokDsA3MwUWC3rV-p97DUWmTd0zvnA5g';
 const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -49,8 +50,8 @@ function resetForm(){selectedId=null;photoFile=null;photoUrl='';$('f').reset();p
 $('newBtn').addEventListener('click',()=>setTimeout(resetForm,0));
 async function showSession(session){const logged=!!session;$('authBox').classList.toggle('hidden',logged);$('app').classList.toggle('hidden',!logged);if(logged){$('who').textContent='الحساب: '+session.user.email;await loadRows()}else resetForm()}
 function validateAuth(){const email=$('email').value.trim(),password=$('password').value;if(!email){authMessage('أدخل البريد الإلكتروني أولاً.');$('email').focus();return null}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authMessage('تحقق من صحة البريد الإلكتروني.');$('email').focus();return null}if(!password||password.length<6){authMessage('أدخل كلمة مرور لا تقل عن 6 أحرف.');$('password').focus();return null}return {email,password}}
-$('signIn').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;authMessage('جارٍ تسجيل الدخول...');try{const {error}=await db.auth.signInWithPassword(credentials);authMessage(error?error.message:'تم تسجيل الدخول بنجاح.');}catch(err){authMessage('تعذر تسجيل الدخول: '+(err?.message||'تحقق من الاتصال وحاول مجدداً.'));}};
-$('signUp').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;authMessage('جارٍ إنشاء الحساب...');try{const {data,error}=await db.auth.signUp(credentials);authMessage(error?error.message:(data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده ثم سجّل الدخول.'));}catch(err){authMessage('تعذر إنشاء الحساب: '+(err?.message||'تحقق من الاتصال وحاول مجدداً.'));}};
+$('signIn').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;const btn=$('signIn');btn.disabled=true;authMessage('جارٍ تسجيل الدخول إلى Supabase...');try{const {data,error}=await db.auth.signInWithPassword(credentials);if(error)throw error;authMessage('تم تسجيل الدخول بنجاح. جارٍ فتح النظام...');await showSession(data.session);}catch(err){authMessage('فشل تسجيل الدخول: '+(err?.message||String(err)));}finally{btn.disabled=false;}};
+$('signUp').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;const btn=$('signUp');btn.disabled=true;authMessage('جارٍ إنشاء الحساب...');try{const {data,error}=await db.auth.signUp(credentials);if(error)throw error;if(data.session){authMessage('تم إنشاء الحساب وتسجيل الدخول.');await showSession(data.session);}else{authMessage('تم إنشاء الحساب. افحص بريدك الإلكتروني واضغط رابط التأكيد ثم سجّل الدخول.');}}catch(err){authMessage('فشل إنشاء الحساب: '+(err?.message||String(err)));}finally{btn.disabled=false;}};
 $('signOut').onclick=async()=>{const {error}=await db.auth.signOut();if(error)message(error.message,true)};
 async function loadRows(){const {data,error}=await db.from('demo_cards').select('id,user_id,card_number,full_name,job_title,issue_date,expiry_date,photo_path,created_at').order('created_at',{ascending:false});if(error){message('تعذر تحميل السجلات: '+error.message,true);return}const q=$('q').value.toLowerCase();$('rows').innerHTML='';for(const x of data.filter(x=>(x.card_number+' '+x.full_name).toLowerCase().includes(q))){const tr=document.createElement('tr'),td=document.createElement('td'),actions=document.createElement('td'),view=document.createElement('button'),del=document.createElement('button');td.textContent=x.card_number+' — '+x.full_name;view.textContent='عرض';view.onclick=()=>loadCard(x);del.textContent='حذف';del.className='danger';del.onclick=()=>deleteCard(x);actions.append(view,del);tr.append(td,actions);$('rows').append(tr)}message('عدد السجلات: '+data.length)}
 async function uploadPhoto(userId){if(!photoFile)return null;const ext=photoFile.name.split('.').pop().toLowerCase();const path=userId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('card-photos').upload(path,photoFile,{upsert:false,contentType:photoFile.type});if(error)throw error;return path}
@@ -58,7 +59,8 @@ $('f').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{cons
 async function loadCard(x){selectedId=x.id;fields.forEach((k,i)=>$(k).value=[x.card_number,x.full_name,x.job_title||'',x.issue_date||'',x.expiry_date||''][i]);photoFile=null;photoUrl='';if(x.photo_path){const {data,error}=await db.storage.from('card-photos').createSignedUrl(x.photo_path,3600);if(!error)photoUrl=data.signedUrl}preview();$('saveBtn').textContent='تحديث البطاقة'}
 async function deleteCard(x){if(!confirm('هل تريد حذف هذا السجل؟'))return;const {error}=await db.from('demo_cards').delete().eq('id',x.id);if(error){message(error.message,true);return}if(x.photo_path)await db.storage.from('card-photos').remove([x.photo_path]);message('تم حذف السجل');await loadRows()}
 $('q').oninput=loadRows;$('refresh').onclick=loadRows;
-db.auth.onAuthStateChange((_event,session)=>{showSession(session)});
+db.auth.onAuthStateChange((_event,session)=>{void showSession(session).catch(err=>authMessage('خطأ أثناء فتح النظام: '+err.message));});
 const {data:{session}}=await db.auth.getSession();await showSession(session);
+} catch(err) { const el=document.getElementById('authMsg'); if(el) el.textContent='تعذر تشغيل الاتصال السحابي: '+(err?.message||String(err))+' — تحقق من الإنترنت ثم حدّث الصفحة.'; }
 </script>
 </body></html>
