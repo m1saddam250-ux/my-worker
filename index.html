@@ -4,63 +4,124 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نظام إدارة بطاقات التعريف التجريبية</title>
 <style>
-*{box-sizing:border-box}body{font-family:Tahoma,Arial;background:#f1f5f9;color:#17324d;margin:0}header{background:#12365a;color:white;padding:18px;text-align:center}main{max-width:1000px;margin:20px auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 15px #1233}label{display:block;font-size:13px;margin:8px 0 4px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd6e0;border-radius:7px}button{padding:10px 14px;margin:8px 4px 0 0;border:0;border-radius:7px;background:#12365a;color:white;cursor:pointer}button.alt{background:#0d9488}button.danger{background:#b42318}.card{width:100mm;height:64mm;margin:0 auto;border:1.5px solid #aeb8bd;border-radius:4mm;padding:5mm 4mm;background:#fff;position:relative;color:#253746;direction:rtl;font-size:12px;overflow:hidden}.card-title{text-align:center;font-size:15px;font-weight:normal;color:#777;margin:0 0 7mm;background:transparent!important;padding:0!important}.card-body{display:flex;flex-direction:row;align-items:flex-start;gap:4mm}.card img{width:28mm;height:35mm;object-fit:cover;float:none;margin:0;flex:0 0 28mm}.card-details{flex:1;min-width:0;text-align:right}.card-details p{margin:0 0 3mm;line-height:1.5}.card-details b{overflow-wrap:anywhere}.card-meta{width:100mm;margin:5mm auto 0;font-size:12px}.card-meta p{margin:0 0 4mm;text-align:right}.warn{text-align:center;color:#8b4545;font-weight:bold;font-size:11px;width:100mm;margin:5mm auto 0}table{width:100%;font-size:13px;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:right}.status{padding:10px;background:#e8f4f1;border-radius:8px;margin:10px 0}.hidden{display:none!important}.auth{max-width:520px;margin:24px auto;padding:18px;background:white;border-radius:12px;box-shadow:0 3px 15px #1233}@media(max-width:700px){main{grid-template-columns:1fr}}@media print{body{background:#fff}header,.form,.records,.no-print,.preview-heading{display:none!important}main{display:block;margin:0;padding:0}.box{box-shadow:none;padding:0}.card{width:100mm;height:64mm;break-inside:avoid}.card-meta,.warn{break-inside:avoid}}
+:root{--navy:#163b5d;--teal:#0d9488;--ink:#243746;--paper:#fff;--bg:#eef3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--navy);color:#fff;text-align:center;padding:22px 12px}header h2{margin:0 0 10px;font-size:24px}header p{margin:0;font-size:14px}
+.auth{max-width:520px;margin:28px auto;padding:24px;background:#fff;border-radius:18px;box-shadow:0 8px 28px #17324d18}
+main{max-width:1100px;margin:20px auto;padding:12px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px}
+.box{background:#fff;padding:18px;border-radius:16px;box-shadow:0 5px 22px #17324d15;min-width:0}
+label{display:block;font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;background:#fff;font:inherit;color:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;background:var(--navy);color:#fff;font:inherit;cursor:pointer}button.alt{background:var(--teal)}button.danger{background:#b42318}button:disabled{opacity:.55}
+.status{padding:12px;background:#e8f4f1;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.error{color:#b42318}.success{color:#087443}.hidden{display:none!important}
+.card-pair{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;direction:ltr}
+.demo-card{width:85.6mm;height:54mm;max-width:100%;border:1px solid #aab8c5;border-radius:3.5mm;overflow:hidden;position:relative;background:linear-gradient(135deg,#fff,#f0f7f6);color:#1e3447;padding:3.2mm;direction:rtl;box-shadow:0 3px 12px #18334b18}
+.demo-card:after{content:"نموذج تجريبي";position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#163b5d12;transform:rotate(-25deg);pointer-events:none}
+.card-head{background:#163b5d;color:#fff;text-align:center;padding:2mm;border-radius:2mm;font-size:12px;font-weight:bold;position:relative;z-index:1}
+.card-sub{font-size:8px;text-align:center;margin:1.5mm 0;color:#607080}
+.front-content{display:flex;gap:2.5mm;position:relative;z-index:1}
+.photo-frame{width:23mm;height:29mm;flex:0 0 23mm;border:1px solid #9eabb7;border-radius:1.5mm;background:#e9eef2;overflow:hidden;display:grid;place-items:center;font-size:8px;color:#607080}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.details{flex:1;min-width:0;font-size:9px;line-height:1.55}
+.detail{display:flex;gap:1mm;margin:0 0 1mm;align-items:baseline}.detail span{white-space:nowrap;color:#526476}.detail b{overflow-wrap:anywhere}
+.demo-tag{position:absolute;bottom:1.5mm;left:3mm;font-size:7px;color:#a33;font-weight:bold;z-index:2}
+.back-content{position:relative;z-index:1;font-size:8px;line-height:1.5}
+.back-row{display:flex;justify-content:space-between;border-bottom:1px solid #d6dfe5;padding:1.2mm 0;gap:3mm}
+.barcode{height:12mm;margin:2mm 1mm 1mm;background:repeating-linear-gradient(90deg,#18222b 0 1px,transparent 1px 2px,#18222b 2px 4px,transparent 4px 6px,#18222b 6px 7px,transparent 7px 9px);position:relative}
+.barcode:after{content:"DEMO • SAMPLE • DEMO";position:absolute;inset:0;display:grid;place-items:center;background:#ffffffa8;font:bold 9px Arial;letter-spacing:2px}
+.back-note{text-align:center;font-size:7px;color:#9b3b3b;font-weight:bold}
+.records{margin-top:22px}.record{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5eaf0;font-size:13px}.record span{overflow-wrap:anywhere}
+@media(max-width:800px){main{grid-template-columns:1fr}.auth{margin:18px 12px}.box{padding:14px}}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}header,.auth,.form,.records,.no-print,.preview-heading{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.box{box-shadow:none;padding:0}.card-pair{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:5mm;margin-top:20mm}.demo-card{box-shadow:none;flex:0 0 85.6mm;width:85.6mm;height:54mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><h2>نظام إدارة بطاقات التعريف</h2><span>نموذج تجريبي غير حكومي — للاستخدام التجريبي فقط</span></header>
+<header><h2>نظام إدارة بطاقات التعريف</h2><p>نموذج تجريبي غير حكومي — للاستخدام التجريبي فقط</p></header>
 <section id="authBox" class="auth">
-<h3>الدخول إلى النظام السحابي</h3><div class="status">أنشئ حساباً جديداً أو سجّل الدخول للوصول إلى بطاقاتك من أجهزتك.</div>
-<label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>
-<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required>
-<button type="button" id="signIn">تسجيل الدخول</button><button type="button" id="signUp" class="alt">إنشاء حساب</button>
+<h3>الدخول إلى النظام السحابي</h3><div class="status">أنشئ حساباً أو سجّل الدخول للوصول إلى سجلاتك من أجهزتك.</div>
+<label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email">
+<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" minlength="6">
+<button id="signIn" type="button">تسجيل الدخول</button><button id="signUp" type="button" class="alt">إنشاء حساب</button>
 <p id="authMsg" role="status"></p>
 </section>
 <section id="app" class="hidden">
 <div class="status no-print"><span id="who"></span><button id="signOut" class="danger">تسجيل الخروج</button><span id="msg" role="status"></span></div>
 <main>
-<section class="box form"><h3>بيانات البطاقة</h3><form id="f">
-<label>رقم البطاقة التجريبي *</label><input id="num" required maxlength="50">
+<section class="box form"><h3>بيانات البطاقة التجريبية</h3>
+<form id="f">
+<label>الرقم التجريبي *</label><input id="num" required maxlength="40">
 <label>الاسم الكامل *</label><input id="name" required maxlength="150">
-
+<label>تاريخ الميلاد</label><input id="birth" type="date">
+<label>مكان الميلاد</label><input id="place" maxlength="150">
+<label>فصيلة الدم</label><select id="blood"><option value="">غير محدد</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
 <label>المسمى الوظيفي</label><input id="job" maxlength="150">
+<label>جهة الإصدار التجريبية</label><input id="issuer" maxlength="150" value="جهة تجريبية">
 <label>تاريخ الإصدار</label><input id="issue" type="date">
 <label>تاريخ الانتهاء</label><input id="expiry" type="date">
 <label>الصورة الشخصية (JPG/PNG/WebP، حتى 2MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-<button class="alt" id="saveBtn">حفظ سحابياً</button><button type="button" onclick="window.print()">طباعة</button><button type="reset" id="newBtn">جديد</button>
-</form><p>استخدم بيانات تجريبية فقط، ولا تدخل أرقام هويات حكومية أو بيانات حساسة.</p></section>
-<section class="box preview-box"><h3 class="preview-heading">معاينة البطاقة</h3><div class="print-area"><div class="card"><div class="card-title">الجمهورية اليمنية</div><div class="card-body"><img id="cphoto" alt="الصورة الشخصية"><div class="card-details"><p>رقم البطاقة: <b id="cnum">—</b></p><p>الاسم: <b id="cname">—</b></p><p>الوظيفة: <b id="cjob">—</b></p></div></div></div><div class="card-meta"><p>الإصدار: <b id="cissue">—</b></p><p>الانتهاء: <b id="cexpiry">—</b></p></div><div class="warn">غير حكومية — للاستخدام التجريبي فقط</div></div>
-<div class="records"><h3>سجلاتي السحابية</h3><input id="q" placeholder="بحث بالاسم أو الرقم"><button id="refresh">تحديث</button><table><tbody id="rows"></tbody></table></div></section>
+<button class="alt" id="saveBtn" type="submit">حفظ سحابياً</button><button type="button" id="printBtn">طباعة الوجهين</button><button type="button" id="clearBtn">بطاقة جديدة</button>
+</form><p style="font-size:12px;color:#8b4545">أدخل بيانات تجريبية فقط. لا تستخدم أرقام هويات حكومية أو بيانات حساسة.</p>
+</section>
+<section class="box preview-box"><h3 class="preview-heading">معاينة الوجه الأمامي والخلفي</h3>
+<div class="card-pair">
+<article class="demo-card" id="frontCard">
+<div class="card-head">بطاقة تعريف تجريبية</div><div class="card-sub">غير حكومية • SAMPLE ONLY</div>
+<div class="front-content"><div class="photo-frame"><img id="cphoto" alt="الصورة الشخصية" class="hidden"><span id="photoPlaceholder">الصورة</span></div>
+<div class="details">
+<p class="detail"><span>الرقم:</span><b id="cnum">—</b></p>
+<p class="detail"><span>الاسم:</span><b id="cname">—</b></p>
+<p class="detail"><span>الميلاد:</span><b id="cbirth">—</b></p>
+<p class="detail"><span>المكان:</span><b id="cplace">—</b></p>
+<p class="detail"><span>الوظيفة:</span><b id="cjob">—</b></p>
+<p class="detail"><span>الدم:</span><b id="cblood">—</b></p>
+</div></div><span class="demo-tag">تجريبي فقط</span>
+</article>
+<article class="demo-card" id="backCard">
+<div class="card-head">بيانات البطاقة — الوجه الخلفي</div><div class="card-sub">معلومات تعريفية تجريبية</div>
+<div class="back-content">
+<div class="back-row"><span>جهة الإصدار:</span><b id="cissuer">جهة تجريبية</b></div>
+<div class="back-row"><span>تاريخ الإصدار:</span><b id="cissue">—</b></div>
+<div class="back-row"><span>تاريخ الانتهاء:</span><b id="cexpiry">—</b></div>
+<div class="back-row"><span>نوع البطاقة:</span><b>بطاقة نموذجية غير حكومية</b></div>
+<div class="barcode"></div><div class="back-note">رمز زخرفي غير قابل للتحقق — للاستخدام التجريبي فقط</div>
+</div><span class="demo-tag">DEMO / NOT OFFICIAL</span>
+</article>
+</div>
+<div class="records"><h3>سجلاتي السحابية</h3><input id="q" placeholder="ابحث بالاسم أو الرقم التجريبي"><button id="refresh" type="button">تحديث</button><div id="rows"></div></div>
+</section>
 </main></section>
 <script type="module">
-try {
-const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+const $=id=>document.getElementById(id);
 const SUPABASE_URL='https://iobyvprmasumbhmpwwda.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvYnl2cHJtYXN1bWJobXB3d2RhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzM5NzUsImV4cCI6MjExMjM0OTk3NX0.VitPn1iTtHyHokDsA3MwUWC3rV-p97DUWmTd0zvnA5g';
-const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const $=id=>document.getElementById(id);
-const fields=['num','name','job','issue','expiry'];let selectedId=null,photoFile=null,photoUrl='';
-function message(t,error=false){$('msg').textContent=t;$('msg').style.color=error?'#b42318':'#087443'}
-function authMessage(t){$('authMsg').textContent=t}
-function formatDate(value){if(!value)return '—';const [y,m,d]=value.split('-');return `${d}-${m}-${y}`}
-function preview(){ $('cnum').textContent=$('num').value||'—';$('cname').textContent=$('name').value||'—';$('cjob').textContent=$('job').value||'—';$('cissue').textContent=formatDate($('issue').value);$('cexpiry').textContent=formatDate($('expiry').value);$('cphoto').src=photoUrl}
-fields.forEach(k=>$(k).addEventListener('input',preview));
-$('photo').addEventListener('change',e=>{photoFile=e.target.files?.[0]||null;if(!photoFile){photoUrl='';preview();return}if(photoFile.size>2*1024*1024){alert('الحد الأقصى للصورة 2MB');photoFile=null;e.target.value='';return}photoUrl=URL.createObjectURL(photoFile);preview()});
-function resetForm(){selectedId=null;photoFile=null;photoUrl='';$('f').reset();preview();$('saveBtn').textContent='حفظ سحابياً'}
-$('newBtn').addEventListener('click',()=>setTimeout(resetForm,0));
-async function showSession(session){const logged=!!session;$('authBox').classList.toggle('hidden',logged);$('app').classList.toggle('hidden',!logged);if(logged){$('who').textContent='الحساب: '+session.user.email;await loadRows()}else resetForm()}
-function validateAuth(){const email=$('email').value.trim(),password=$('password').value;if(!email){authMessage('أدخل البريد الإلكتروني أولاً.');$('email').focus();return null}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authMessage('تحقق من صحة البريد الإلكتروني.');$('email').focus();return null}if(!password||password.length<6){authMessage('أدخل كلمة مرور لا تقل عن 6 أحرف.');$('password').focus();return null}return {email,password}}
-$('signIn').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;const btn=$('signIn');btn.disabled=true;authMessage('جارٍ تسجيل الدخول إلى Supabase...');try{const {data,error}=await db.auth.signInWithPassword(credentials);if(error)throw error;authMessage('تم تسجيل الدخول بنجاح. جارٍ فتح النظام...');await showSession(data.session);}catch(err){authMessage('فشل تسجيل الدخول: '+(err?.message||String(err)));}finally{btn.disabled=false;}};
-$('signUp').onclick=async()=>{const credentials=validateAuth();if(!credentials)return;const btn=$('signUp');btn.disabled=true;authMessage('جارٍ إنشاء الحساب...');try{const {data,error}=await db.auth.signUp(credentials);if(error)throw error;if(data.session){authMessage('تم إنشاء الحساب وتسجيل الدخول.');await showSession(data.session);}else{authMessage('تم إنشاء الحساب. افحص بريدك الإلكتروني واضغط رابط التأكيد ثم سجّل الدخول.');}}catch(err){authMessage('فشل إنشاء الحساب: '+(err?.message||String(err)));}finally{btn.disabled=false;}};
-$('signOut').onclick=async()=>{const {error}=await db.auth.signOut();if(error)message(error.message,true)};
-async function loadRows(){const {data,error}=await db.from('demo_cards').select('id,user_id,card_number,full_name,job_title,issue_date,expiry_date,photo_path,created_at').order('created_at',{ascending:false});if(error){message('تعذر تحميل السجلات: '+error.message,true);return}const q=$('q').value.toLowerCase();$('rows').innerHTML='';for(const x of data.filter(x=>(x.card_number+' '+x.full_name).toLowerCase().includes(q))){const tr=document.createElement('tr'),td=document.createElement('td'),actions=document.createElement('td'),view=document.createElement('button'),del=document.createElement('button');td.textContent=x.card_number+' — '+x.full_name;view.textContent='عرض';view.onclick=()=>loadCard(x);del.textContent='حذف';del.className='danger';del.onclick=()=>deleteCard(x);actions.append(view,del);tr.append(td,actions);$('rows').append(tr)}message('عدد السجلات: '+data.length)}
-async function uploadPhoto(userId){if(!photoFile)return null;const ext=photoFile.name.split('.').pop().toLowerCase();const path=userId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('card-photos').upload(path,photoFile,{upsert:false,contentType:photoFile.type});if(error)throw error;return path}
-$('f').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('انتهت الجلسة، سجّل الدخول مجدداً');let photo_path=selectedId?undefined:null;if(photoFile)photo_path=await uploadPhoto(user.id);const row={card_number:$('num').value.trim(),full_name:$('name').value.trim(),job_title:$('job').value.trim()||null,issue_date:$('issue').value||null,expiry_date:$('expiry').value||null,user_id:user.id};if(photo_path!==undefined)row.photo_path=photo_path;let result;if(selectedId)result=await db.from('demo_cards').update(row).eq('id',selectedId);else result=await db.from('demo_cards').insert(row);if(result.error)throw result.error;message('تم حفظ البطاقة في قاعدة البيانات السحابية بنجاح');resetForm();await loadRows()}catch(err){message('تعذر الحفظ: '+err.message,true)}finally{$('saveBtn').disabled=false}};
-async function loadCard(x){selectedId=x.id;fields.forEach((k,i)=>$(k).value=[x.card_number,x.full_name,x.job_title||'',x.issue_date||'',x.expiry_date||''][i]);photoFile=null;photoUrl='';if(x.photo_path){const {data,error}=await db.storage.from('card-photos').createSignedUrl(x.photo_path,3600);if(!error)photoUrl=data.signedUrl}preview();$('saveBtn').textContent='تحديث البطاقة'}
-async function deleteCard(x){if(!confirm('هل تريد حذف هذا السجل؟'))return;const {error}=await db.from('demo_cards').delete().eq('id',x.id);if(error){message(error.message,true);return}if(x.photo_path)await db.storage.from('card-photos').remove([x.photo_path]);message('تم حذف السجل');await loadRows()}
-$('q').oninput=loadRows;$('refresh').onclick=loadRows;
-db.auth.onAuthStateChange((_event,session)=>{void showSession(session).catch(err=>authMessage('خطأ أثناء فتح النظام: '+err.message));});
-const {data:{session}}=await db.auth.getSession();await showSession(session);
-} catch(err) { const el=document.getElementById('authMsg'); if(el) el.textContent='تعذر تشغيل الاتصال السحابي: '+(err?.message||String(err))+' — تحقق من الإنترنت ثم حدّث الصفحة.'; }
+let db,selectedId=null,photoFile=null,photoUrl='',currentRows=[];
+const fields=['num','name','birth','place','blood','job','issuer','issue','expiry'];
+function setMsg(t,bad=false){$('msg').textContent=t;$('msg').className=bad?'error':'success'}
+function authMsg(t,bad=false){$('authMsg').textContent=t;$('authMsg').className=bad?'error':'success'}
+function dateText(v){if(!v)return '—';const a=v.split('-');return a.length===3?a[2]+'-'+a[1]+'-'+a[0]:v}
+function preview(){
+const map={cnum:'num',cname:'name',cbirth:'birth',cplace:'place',cblood:'blood',cjob:'job',cissuer:'issuer'};
+for(const [out,src] of Object.entries(map))$(out).textContent=$(src).value||'—';
+$('cissue').textContent=dateText($('issue').value);$('cexpiry').textContent=dateText($('expiry').value);
+$('cphoto').src=photoUrl;$('cphoto').classList.toggle('hidden',!photoUrl);$('photoPlaceholder').classList.toggle('hidden',!!photoUrl);
+}
+fields.forEach(id=>$(id).addEventListener('input',preview));
+$('photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f){photoFile=null;photoUrl='';preview();return}if(f.size>2*1024*1024){alert('حجم الصورة أكبر من 2MB');e.target.value='';return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){alert('اختر JPG أو PNG أو WebP');e.target.value='';return}photoFile=f;photoUrl=URL.createObjectURL(f);preview()});
+function resetForm(){selectedId=null;photoFile=null;photoUrl='';$('f').reset();$('issuer').value='جهة تجريبية';$('photo').value='';$('saveBtn').textContent='حفظ سحابياً';preview()}
+$('clearBtn').onclick=resetForm;$('printBtn').onclick=()=>{preview();window.print()};
+function setLoggedIn(session){const yes=!!session;$('authBox').classList.toggle('hidden',yes);$('app').classList.toggle('hidden',!yes);if(yes){$('who').textContent='الحساب: '+(session.user.email||'مستخدم مسجل');loadRows()}else{resetForm();$('rows').replaceChildren()}}
+function credentials(){const email=$('email').value.trim(),password=$('password').value;if(!email||!/^\S+@\S+\.\S+$/.test(email)){authMsg('أدخل بريداً إلكترونياً صحيحاً.',true);return null}if(password.length<6){authMsg('كلمة المرور يجب أن تكون 6 أحرف على الأقل.',true);return null}return {email,password}}
+async function runAuth(kind){const c=credentials();if(!c)return;const btn=$(kind==='in'?'signIn':'signUp');btn.disabled=true;authMsg(kind==='in'?'جارٍ تسجيل الدخول...':'جارٍ إنشاء الحساب...');try{const {data,error}=kind==='in'?await db.auth.signInWithPassword(c):await db.auth.signUp(c);if(error)throw error;if(kind==='up'&&!data.session){authMsg('تم إرسال رسالة تأكيد إلى بريدك. افتح الرسالة وأكّد الحساب ثم ارجع وسجّل الدخول.');return}authMsg('تم بنجاح.');setLoggedIn(data.session)}catch(e){authMsg('تعذر إكمال العملية: '+(e.message||'خطأ غير معروف'),true)}finally{btn.disabled=false}}
+$('signIn').onclick=()=>runAuth('in');$('signUp').onclick=()=>runAuth('up');
+$('signOut').onclick=async()=>{const {error}=await db.auth.signOut();if(error)setMsg(error.message,true);else setLoggedIn(null)};
+async function loadRows(){if(!db)return;const {data,error}=await db.from('demo_cards').select('id,card_number,full_name,created_at').order('created_at',{ascending:false});if(error){setMsg('خطأ تحميل السجلات: '+error.message,true);return}currentRows=data||[];renderRows()}
+function renderRows(){const q=$('q').value.trim().toLocaleLowerCase();$('rows').replaceChildren();const filtered=currentRows.filter(x=>(x.card_number+' '+x.full_name).toLocaleLowerCase().includes(q));if(!filtered.length){const p=document.createElement('p');p.textContent=q?'لا توجد نتائج مطابقة.':'لا توجد بطاقات محفوظة بعد.';$('rows').append(p)}for(const x of filtered){const row=document.createElement('div');row.className='record';const name=document.createElement('span');name.textContent=x.full_name+' — '+x.card_number;const actions=document.createElement('div');const view=document.createElement('button');view.textContent='فتح';view.onclick=()=>loadCard(x.id);const del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>deleteCard(x.id);actions.append(view,del);row.append(name,actions);$('rows').append(row)}setMsg('عدد السجلات: '+currentRows.length)}
+$('q').oninput=renderRows;$('refresh').onclick=loadRows;
+async function uploadPhoto(userId){if(!photoFile)return null;const ext=photoFile.type==='image/png'?'png':photoFile.type==='image/webp'?'webp':'jpg';const path=userId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('card-photos').upload(path,photoFile,{contentType:photoFile.type,upsert:false});if(error)throw error;return path}
+$('f').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{const {data:{user},error:userErr}=await db.auth.getUser();if(userErr)throw userErr;if(!user)throw new Error('انتهت الجلسة. سجّل الدخول من جديد.');let photo_path=undefined;if(photoFile)photo_path=await uploadPhoto(user.id);const row={user_id:user.id,card_number:$('num').value.trim(),full_name:$('name').value.trim(),birth_date:$('birth').value||null,birth_place:$('place').value.trim()||null,blood_type:$('blood').value||null,job_title:$('job').value.trim()||null,organization:$('issuer').value.trim()||null,issue_date:$('issue').value||null,expiry_date:$('expiry').value||null};if(photo_path!==undefined)row.photo_path=photo_path;let result;if(selectedId)result=await db.from('demo_cards').update(row).eq('id',selectedId);else result=await db.from('demo_cards').insert(row);if(result.error)throw result.error;setMsg('تم حفظ البطاقة سحابياً بنجاح.');resetForm();await loadRows()}catch(e){setMsg('تعذر الحفظ: '+e.message,true)}finally{$('saveBtn').disabled=false}};
+async function loadCard(id){const {data,error}=await db.from('demo_cards').select('*').eq('id',id).single();if(error){setMsg('تعذر فتح البطاقة: '+error.message,true);return}selectedId=id;const values={num:data.card_number,name:data.full_name,birth:data.birth_date||'',place:data.birth_place||'',blood:data.blood_type||'',job:data.job_title||'',issuer:data.organization||'جهة تجريبية',issue:data.issue_date||'',expiry:data.expiry_date||''};for(const [k,v] of Object.entries(values))$(k).value=v;photoFile=null;photoUrl='';if(data.photo_path){const {data:signed,error:sErr}=await db.storage.from('card-photos').createSignedUrl(data.photo_path,3600);if(!sErr)photoUrl=signed.signedUrl}preview();$('saveBtn').textContent='تحديث البطاقة';window.scrollTo({top:0,behavior:'smooth'})}
+async function deleteCard(id){if(!confirm('هل تريد حذف هذه البطاقة؟'))return;const {error}=await db.from('demo_cards').delete().eq('id',id);if(error){setMsg('تعذر الحذف: '+error.message,true);return}setMsg('تم حذف البطاقة.');if(selectedId===id)resetForm();await loadRows()}
+async function start(){try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data,error}=await db.auth.getSession();if(error)throw error;setLoggedIn(data.session);db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='TOKEN_REFRESHED')setLoggedIn(session)});}catch(e){authMsg('تعذر تشغيل الاتصال: '+e.message,true)}}
+start();preview();
 </script>
 </body></html>
