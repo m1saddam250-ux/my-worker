@@ -1,37 +1,62 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام إدارة بطاقات التعريف</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام إدارة بطاقات التعريف التجريبية</title>
 <style>
-body{font-family:Tahoma,Arial;background:#f1f5f9;color:#17324d;margin:0}header{background:#12365a;color:white;padding:18px;text-align:center}main{max-width:1000px;margin:20px auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 15px #1233}label{display:block;font-size:13px;margin:8px 0 4px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd6e0;border-radius:7px}button{padding:10px 14px;margin:8px 4px 0 0;border:0;border-radius:7px;background:#12365a;color:white}button.alt{background:#0d9488}.card{border:2px solid #abc;border-radius:12px;padding:15px;background:linear-gradient(120deg,#fff,#e8f4f1);min-height:230px}.card h3{text-align:center;background:#12365a;color:white;padding:10px}.warn{text-align:center;color:#b42318;font-weight:bold;font-size:12px}img{width:95px;height:115px;object-fit:cover;float:right;margin-left:12px}table{width:100%;font-size:13px;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:right}@media(max-width:700px){main{grid-template-columns:1fr}}@media print{header,.form,.records,.no-print{display:none!important}main{display:block}.box{box-shadow:none}.card{width:90mm;height:55mm}}
+*{box-sizing:border-box}body{font-family:Tahoma,Arial;background:#f1f5f9;color:#17324d;margin:0}header{background:#12365a;color:white;padding:18px;text-align:center}main{max-width:1000px;margin:20px auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 15px #1233}label{display:block;font-size:13px;margin:8px 0 4px}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd6e0;border-radius:7px}button{padding:10px 14px;margin:8px 4px 0 0;border:0;border-radius:7px;background:#12365a;color:white;cursor:pointer}button.alt{background:#0d9488}button.danger{background:#b42318}.card{border:2px solid #abc;border-radius:12px;padding:15px;background:linear-gradient(120deg,#fff,#e8f4f1);min-height:230px}.card h3{text-align:center;background:#12365a;color:white;padding:10px}.card img{width:95px;height:115px;object-fit:cover;float:right;margin-left:12px}.warn{text-align:center;color:#b42318;font-weight:bold;font-size:12px}table{width:100%;font-size:13px;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:right}.status{padding:10px;background:#e8f4f1;border-radius:8px;margin:10px 0}.hidden{display:none!important}.auth{max-width:520px;margin:24px auto;padding:18px;background:white;border-radius:12px;box-shadow:0 3px 15px #1233}@media(max-width:700px){main{grid-template-columns:1fr}}@media print{header,.form,.records,.no-print{display:none!important}main{display:block}.box{box-shadow:none}.card{width:90mm;height:55mm}}
 </style>
-<header><h2>نظام إدارة بطاقات التعريف</h2><span>نموذج تجريبي غير حكومي</span></header>
-<main><section class="box form"><h3>بيانات البطاقة</h3><form id="f">
-<label>رقم البطاقة *</label><input id="num" required>
-<label>الاسم الكامل *</label><input id="name" required>
-<label>الجهة / المؤسسة</label><input id="org">
-<label>المسمى الوظيفي</label><input id="job">
+</head>
+<body>
+<header><h2>نظام إدارة بطاقات التعريف</h2><span>نموذج تجريبي غير حكومي — للاستخدام التجريبي فقط</span></header>
+<section id="authBox" class="auth">
+<h3>الدخول إلى النظام السحابي</h3><div class="status">أنشئ حساباً جديداً أو سجّل الدخول للوصول إلى بطاقاتك من أجهزتك.</div>
+<label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>
+<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required>
+<button id="signIn">تسجيل الدخول</button><button id="signUp" class="alt">إنشاء حساب</button>
+<p id="authMsg" role="status"></p>
+</section>
+<section id="app" class="hidden">
+<div class="status no-print"><span id="who"></span><button id="signOut" class="danger">تسجيل الخروج</button><span id="msg" role="status"></span></div>
+<main>
+<section class="box form"><h3>بيانات البطاقة</h3><form id="f">
+<label>رقم البطاقة التجريبي *</label><input id="num" required maxlength="50">
+<label>الاسم الكامل *</label><input id="name" required maxlength="150">
+<label>الجهة / المؤسسة</label><input id="org" maxlength="150">
+<label>المسمى الوظيفي</label><input id="job" maxlength="150">
 <label>تاريخ الإصدار</label><input id="issue" type="date">
 <label>تاريخ الانتهاء</label><input id="expiry" type="date">
-<label>الصورة الشخصية</label><input id="photo" type="file" accept="image/*">
-<button class="alt">حفظ</button><button type="button" onclick="print()">طباعة</button><button type="reset" onclick="clearPreview()">جديد</button></form>
-<p>الحفظ محلي على هذا المتصفح فقط؛ لا تُدخل بيانات حقيقية أو حساسة.</p></section>
-<section class="box"><h3>معاينة البطاقة</h3><div class="card"><h3 id="corg">اسم المؤسسة</h3><img id="cphoto"><p>رقم البطاقة: <b id="cnum">—</b></p><p>الاسم: <b id="cname">—</b></p><p>الوظيفة: <b id="cjob">—</b></p><p>الإصدار: <b id="cissue">—</b></p><p>الانتهاء: <b id="cexpiry">—</b></p><div class="warn">غير حكومية — للاستخدام التجريبي فقط</div></div>
-<div class="records"><h3>السجلات</h3><input id="q" placeholder="بحث بالاسم أو الرقم" oninput="render()"><button onclick="backup()">تصدير نسخة</button><input id="imp" type="file" accept=".json" onchange="restore(event)"><table><tbody id="rows"></tbody></table></div></section></main>
-<script>
-const $=id=>document.getElementById(id);let photoData="";
-const keys=['num','name','org','job','issue','expiry'];
-function data(){return JSON.parse(localStorage.getItem('demoCards')||'[]')}
-function save(a){localStorage.setItem('demoCards',JSON.stringify(a))}
-function preview(){ $('cnum').textContent=$('num').value||'—';$('cname').textContent=$('name').value||'—';$('corg').textContent=$('org').value||'اسم المؤسسة';$('cjob').textContent=$('job').value||'—';$('cissue').textContent=$('issue').value||'—';$('cexpiry').textContent=$('expiry').value||'—';$('cphoto').src=photoData}
-keys.forEach(k=>$(k).addEventListener('input',preview));
-$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('الحد الأقصى للصورة 2MB');return}let r=new FileReader();r.onload=()=>{photoData=r.result;preview()};r.readAsDataURL(f)});
-$('f').addEventListener('submit',e=>{e.preventDefault();let d={};keys.forEach(k=>d[k]=$(k).value.trim());d.photo=photoData;let a=data();if(a.some(x=>x.num===d.num)){alert('رقم البطاقة موجود مسبقاً');return}a.push(d);save(a);render();alert('تم الحفظ محلياً')});
-function render(){let q=$('q').value.toLowerCase();$('rows').innerHTML=data().filter(x=>(x.num+x.name).toLowerCase().includes(q)).map(x=>'<tr><td>'+esc(x.num)+' — '+esc(x.name)+'</td><td><button onclick="loadCard(\''+encodeURIComponent(x.num)+'\')">عرض</button><button onclick="removeCard(\''+encodeURIComponent(x.num)+'\')">حذف</button></td></tr>').join('')}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loadCard(n){let x=data().find(v=>v.num===decodeURIComponent(n));keys.forEach(k=>$(k).value=x[k]||'');photoData=x.photo||'';preview()}
-function removeCard(n){if(confirm('حذف السجل؟')){save(data().filter(x=>x.num!==decodeURIComponent(n)));render()}}
-function clearPreview(){photoData='';setTimeout(preview,0)}
-function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));a.href=u;a.download='cards-backup.json';a.click();URL.revokeObjectURL(u)}
-function restore(e){let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v))throw 0;save(v);render()}catch{alert('ملف غير صالح')}};r.readAsText(e.target.files[0])}
-preview();render();
-</script></html>
+<label>الصورة الشخصية (JPG/PNG/WebP، حتى 2MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<button class="alt" id="saveBtn">حفظ سحابياً</button><button type="button" onclick="window.print()">طباعة</button><button type="reset" id="newBtn">جديد</button>
+</form><p>استخدم بيانات تجريبية فقط، ولا تدخل أرقام هويات حكومية أو بيانات حساسة.</p></section>
+<section class="box"><h3>معاينة البطاقة</h3><div class="card"><h3 id="corg">اسم المؤسسة</h3><img id="cphoto" alt="الصورة الشخصية"><p>رقم البطاقة: <b id="cnum">—</b></p><p>الاسم: <b id="cname">—</b></p><p>الوظيفة: <b id="cjob">—</b></p><p>الإصدار: <b id="cissue">—</b></p><p>الانتهاء: <b id="cexpiry">—</b></p><div class="warn">غير حكومية — للاستخدام التجريبي فقط</div></div>
+<div class="records"><h3>سجلاتي السحابية</h3><input id="q" placeholder="بحث بالاسم أو الرقم"><button id="refresh">تحديث</button><table><tbody id="rows"></tbody></table></div></section>
+</main></section>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://iobyvprmasumbhmpwwda.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvYnl2cHJtYXN1bWJobXB3d2RhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzM5NzUsImV4cCI6MjExMjM0OTk3NX0.VitPn1iTtHyHokDsA3MwUWC3rV-p97DUWmTd0zvnA5g';
+const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const fields=['num','name','org','job','issue','expiry'];let selectedId=null,photoFile=null,photoUrl='';
+function message(t,error=false){$('msg').textContent=t;$('msg').style.color=error?'#b42318':'#087443'}
+function authMessage(t){$('authMsg').textContent=t}
+function preview(){ $('cnum').textContent=$('num').value||'—';$('cname').textContent=$('name').value||'—';$('corg').textContent=$('org').value||'اسم المؤسسة';$('cjob').textContent=$('job').value||'—';$('cissue').textContent=$('issue').value||'—';$('cexpiry').textContent=$('expiry').value||'—';$('cphoto').src=photoUrl}
+fields.forEach(k=>$(k).addEventListener('input',preview));
+$('photo').addEventListener('change',e=>{photoFile=e.target.files?.[0]||null;if(!photoFile){photoUrl='';preview();return}if(photoFile.size>2*1024*1024){alert('الحد الأقصى للصورة 2MB');photoFile=null;e.target.value='';return}photoUrl=URL.createObjectURL(photoFile);preview()});
+function resetForm(){selectedId=null;photoFile=null;photoUrl='';$('f').reset();preview();$('saveBtn').textContent='حفظ سحابياً'}
+$('newBtn').addEventListener('click',()=>setTimeout(resetForm,0));
+async function showSession(session){const logged=!!session;$('authBox').classList.toggle('hidden',logged);$('app').classList.toggle('hidden',!logged);if(logged){$('who').textContent='الحساب: '+session.user.email;await loadRows()}else resetForm()}
+$('signIn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});authMessage(error?error.message:'تم تسجيل الدخول.');};
+$('signUp').onclick=async()=>{const {data,error}=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});authMessage(error?error.message:(data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده ثم سجّل الدخول.'));};
+$('signOut').onclick=async()=>{const {error}=await db.auth.signOut();if(error)message(error.message,true)};
+async function loadRows(){const {data,error}=await db.from('demo_cards').select('*').order('created_at',{ascending:false});if(error){message('تعذر تحميل السجلات: '+error.message,true);return}const q=$('q').value.toLowerCase();$('rows').innerHTML='';for(const x of data.filter(x=>(x.card_number+' '+x.full_name).toLowerCase().includes(q))){const tr=document.createElement('tr'),td=document.createElement('td'),actions=document.createElement('td'),view=document.createElement('button'),del=document.createElement('button');td.textContent=x.card_number+' — '+x.full_name;view.textContent='عرض';view.onclick=()=>loadCard(x);del.textContent='حذف';del.className='danger';del.onclick=()=>deleteCard(x);actions.append(view,del);tr.append(td,actions);$('rows').append(tr)}message('عدد السجلات: '+data.length)}
+async function uploadPhoto(userId){if(!photoFile)return null;const ext=photoFile.name.split('.').pop().toLowerCase();const path=userId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('card-photos').upload(path,photoFile,{upsert:false,contentType:photoFile.type});if(error)throw error;return path}
+$('f').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('انتهت الجلسة، سجّل الدخول مجدداً');let photo_path=selectedId?undefined:null;if(photoFile)photo_path=await uploadPhoto(user.id);const row={card_number:$('num').value.trim(),full_name:$('name').value.trim(),organization:$('org').value.trim()||null,job_title:$('job').value.trim()||null,issue_date:$('issue').value||null,expiry_date:$('expiry').value||null,user_id:user.id};if(photo_path!==undefined)row.photo_path=photo_path;let result;if(selectedId)result=await db.from('demo_cards').update(row).eq('id',selectedId);else result=await db.from('demo_cards').insert(row);if(result.error)throw result.error;message('تم حفظ البطاقة في قاعدة البيانات السحابية بنجاح');resetForm();await loadRows()}catch(err){message('تعذر الحفظ: '+err.message,true)}finally{$('saveBtn').disabled=false}};
+async function loadCard(x){selectedId=x.id;fields.forEach((k,i)=>$(k).value=[x.card_number,x.full_name,x.organization||'',x.job_title||'',x.issue_date||'',x.expiry_date||''][i]);photoFile=null;photoUrl='';if(x.photo_path){const {data,error}=await db.storage.from('card-photos').createSignedUrl(x.photo_path,3600);if(!error)photoUrl=data.signedUrl}preview();$('saveBtn').textContent='تحديث البطاقة'}
+async function deleteCard(x){if(!confirm('هل تريد حذف هذا السجل؟'))return;const {error}=await db.from('demo_cards').delete().eq('id',x.id);if(error){message(error.message,true);return}if(x.photo_path)await db.storage.from('card-photos').remove([x.photo_path]);message('تم حذف السجل');await loadRows()}
+$('q').oninput=loadRows;$('refresh').onclick=loadRows;
+db.auth.onAuthStateChange((_event,session)=>{showSession(session)});
+const {data:{session}}=await db.auth.getSession();await showSession(session);
+</script>
+</body></html>
