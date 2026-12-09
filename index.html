@@ -13,22 +13,23 @@ main{max-width:1100px;margin:20px auto;padding:12px;display:grid;grid-template-c
 label{display:block;font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;background:#fff;font:inherit;color:inherit}
 button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;background:var(--navy);color:#fff;font:inherit;cursor:pointer}button.alt{background:var(--teal)}button.danger{background:#b42318}button:disabled{opacity:.55}
 .status{padding:12px;background:#e8f4f1;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.error{color:#b42318}.success{color:#087443}.hidden{display:none!important}
-.card-pair{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;direction:ltr}
-.demo-card{width:85.6mm;height:54mm;max-width:100%;border:1px solid #aab8c5;border-radius:3.5mm;overflow:hidden;position:relative;background:linear-gradient(135deg,#fff,#f0f7f6);color:#1e3447;padding:3.2mm;direction:rtl;box-shadow:0 3px 12px #18334b18}
-.demo-card:after{content:"نموذج تجريبي";position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#163b5d12;transform:rotate(-25deg);pointer-events:none}
-.card-head{background:#163b5d;color:#fff;text-align:center;padding:2mm;border-radius:2mm;font-size:12px;font-weight:bold;position:relative;z-index:1}
-.card-sub{font-size:8px;text-align:center;margin:1.5mm 0;color:#607080}
-.front-content{display:flex;gap:2.5mm;position:relative;z-index:1}
-.photo-frame{width:23mm;height:29mm;flex:0 0 23mm;border:1px solid #9eabb7;border-radius:1.5mm;background:#e9eef2;overflow:hidden;display:grid;place-items:center;font-size:8px;color:#607080}
+.card-pair{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;direction:ltr;align-items:flex-start}
+.demo-card{width:85.6mm;height:54mm;max-width:100%;border:1px solid #8da9ae;border-radius:3.2mm;overflow:hidden;position:relative;background:linear-gradient(145deg,#fbfffd 0%,#e9f4f1 58%,#f7fbfa 100%);color:#203746;padding:2.7mm;direction:rtl;box-shadow:0 3px 12px #18334b18}
+.demo-card:after{content:"تعليمي • غير حكومي";position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:bold;letter-spacing:1px;color:#0b64700c;transform:rotate(-24deg);pointer-events:none}
+.card-head{background:#16435b;color:#fff;text-align:center;padding:2.1mm;border-radius:1.8mm;font-size:11px;font-weight:bold;position:relative;z-index:1;letter-spacing:.2px}
+.card-sub{font-size:7px;text-align:center;margin:1.5mm 0;color:#607783;position:relative;z-index:1}
+.front-content{display:flex;gap:2.5mm;position:relative;z-index:1;direction:ltr;margin-top:1mm}
+.photo-frame{width:24mm;height:29mm;flex:0 0 24mm;border:1px solid #90a9ae;border-radius:1.4mm;background:#e1eeeb;overflow:hidden;display:grid;place-items:center;font-size:8px;color:#607783}
 .photo-frame img{width:100%;height:100%;object-fit:cover}
-.details{flex:1;min-width:0;font-size:9px;line-height:1.55}
-.detail{display:flex;gap:1mm;margin:0 0 1mm;align-items:baseline}.detail span{white-space:nowrap;color:#526476}.detail b{overflow-wrap:anywhere}
-.demo-tag{position:absolute;bottom:1.5mm;left:3mm;font-size:7px;color:#a33;font-weight:bold;z-index:2}
-.back-content{position:relative;z-index:1;font-size:8px;line-height:1.5}
-.back-row{display:flex;justify-content:space-between;border-bottom:1px solid #d6dfe5;padding:1.2mm 0;gap:3mm}
-.barcode{height:12mm;margin:2mm 1mm 1mm;background:repeating-linear-gradient(90deg,#18222b 0 1px,transparent 1px 2px,#18222b 2px 4px,transparent 4px 6px,#18222b 6px 7px,transparent 7px 9px);position:relative}
-.barcode:after{content:"DEMO • SAMPLE • DEMO";position:absolute;inset:0;display:grid;place-items:center;background:#ffffffa8;font:bold 9px Arial;letter-spacing:2px}
-.back-note{text-align:center;font-size:7px;color:#9b3b3b;font-weight:bold}
+.details{flex:1;min-width:0;font-size:8.3px;line-height:1.65;direction:rtl;text-align:right}
+.detail{display:flex;gap:1mm;margin:0 0 .8mm;align-items:baseline}.detail span{white-space:nowrap;color:#536b78}.detail b{overflow-wrap:anywhere;color:#1b3544}
+.demo-tag{position:absolute;bottom:1.4mm;right:2.5mm;font-size:7px;color:#8b3f45;font-weight:bold;z-index:2;background:#fff9;padding:.4mm 1mm;border-radius:1mm}
+.front-code{position:absolute;bottom:2mm;left:3mm;width:24mm;height:5mm;background:repeating-linear-gradient(90deg,#263b43 0 1px,transparent 1px 2px,#263b43 2px 3px,transparent 3px 4px);opacity:.7}
+.back-content{position:relative;z-index:1;font-size:8px;line-height:1.5;margin-top:2mm}
+.back-row{display:flex;justify-content:space-between;border-bottom:1px solid #cbdad8;padding:1.3mm 0;gap:3mm}
+.barcode{height:11mm;margin:2mm 1mm 1mm;background:repeating-linear-gradient(90deg,#263b43 0 1px,transparent 1px 2px,#263b43 2px 4px,transparent 4px 6px,#263b43 6px 7px,transparent 7px 9px);position:relative;opacity:.78}
+.barcode:after{content:"رمز تجريبي غير قابل للمسح";position:absolute;inset:0;display:grid;place-items:center;background:#ffffffd9;font:bold 8px Tahoma,Arial;color:#7d3438}
+.back-note{text-align:center;font-size:7px;color:#8b3f45;font-weight:bold;margin-top:1mm}
 .records{margin-top:22px}.record{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5eaf0;font-size:13px}.record span{overflow-wrap:anywhere}
 @media(max-width:800px){main{grid-template-columns:1fr}.auth{margin:18px 12px}.box{padding:14px}}
 @page{size:A4;margin:12mm}
@@ -65,26 +66,26 @@ button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;backgroun
 <section class="box preview-box"><h3 class="preview-heading">معاينة الوجه الأمامي والخلفي</h3>
 <div class="card-pair">
 <article class="demo-card" id="frontCard">
-<div class="card-head">بطاقة تعريف تجريبية</div><div class="card-sub">غير حكومية • SAMPLE ONLY</div>
-<div class="front-content"><div class="photo-frame"><img id="cphoto" alt="الصورة الشخصية" class="hidden"><span id="photoPlaceholder">الصورة</span></div>
+<div class="card-head">بطاقة تعريف تعليمية</div><div class="card-sub">مشروع تخرج • نموذج غير حكومي • SAMPLE ONLY</div>
+<div class="front-content"><div class="photo-frame"><img id="cphoto" alt="الصورة الشخصية" class="hidden"><span id="photoPlaceholder">الصورة الشخصية</span></div>
 <div class="details">
-<p class="detail"><span>الرقم:</span><b id="cnum">—</b></p>
+<p class="detail"><span>الرقم التجريبي:</span><b id="cnum">—</b></p>
 <p class="detail"><span>الاسم:</span><b id="cname">—</b></p>
-<p class="detail"><span>الميلاد:</span><b id="cbirth">—</b></p>
-<p class="detail"><span>المكان:</span><b id="cplace">—</b></p>
+<p class="detail"><span>تاريخ الميلاد:</span><b id="cbirth">—</b></p>
+<p class="detail"><span>مكان الميلاد:</span><b id="cplace">—</b></p>
 <p class="detail"><span>الوظيفة:</span><b id="cjob">—</b></p>
-<p class="detail"><span>الدم:</span><b id="cblood">—</b></p>
-</div></div><span class="demo-tag">تجريبي فقط</span>
+<p class="detail"><span>فصيلة الدم:</span><b id="cblood">—</b></p>
+</div></div><span class="front-code" aria-hidden="true"></span><span class="demo-tag">تعليمي فقط — غير حكومي</span>
 </article>
 <article class="demo-card" id="backCard">
-<div class="card-head">بيانات البطاقة — الوجه الخلفي</div><div class="card-sub">معلومات تعريفية تجريبية</div>
+<div class="card-head">معلومات البطاقة التعليمية — الخلف</div><div class="card-sub">بيانات نموذجية لأغراض العرض والتدريب فقط</div>
 <div class="back-content">
-<div class="back-row"><span>جهة الإصدار:</span><b id="cissuer">جهة تجريبية</b></div>
+<div class="back-row"><span>جهة الإصدار:</span><b id="cissuer">جهة تعليمية تجريبية</b></div>
 <div class="back-row"><span>تاريخ الإصدار:</span><b id="cissue">—</b></div>
 <div class="back-row"><span>تاريخ الانتهاء:</span><b id="cexpiry">—</b></div>
-<div class="back-row"><span>نوع البطاقة:</span><b>بطاقة نموذجية غير حكومية</b></div>
-<div class="barcode"></div><div class="back-note">رمز زخرفي غير قابل للتحقق — للاستخدام التجريبي فقط</div>
-</div><span class="demo-tag">DEMO / NOT OFFICIAL</span>
+<div class="back-row"><span>نوع البطاقة:</span><b>بطاقة مشروع تخرج — غير حكومية</b></div>
+<div class="barcode"></div><div class="back-note">DEMO ONLY • NOT OFFICIAL • لا تستخدم كوثيقة إثبات</div>
+</div><span class="demo-tag">نسخة تعليمية فقط</span>
 </article>
 </div>
 <div class="records"><h3>سجلاتي السحابية</h3><input id="q" placeholder="ابحث بالاسم أو الرقم التجريبي"><button id="refresh" type="button">تحديث</button><div id="rows"></div></div>
