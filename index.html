@@ -17,8 +17,14 @@ button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;backgroun
 .demo-card{width:85.6mm;height:54mm;max-width:100%;border:1px solid #8da9ae;border-radius:3.2mm;overflow:hidden;position:relative;background:linear-gradient(145deg,#fbfffd 0%,#e9f4f1 58%,#f7fbfa 100%);color:#203746;padding:2.7mm;direction:rtl;box-shadow:0 3px 12px #18334b18}
 .demo-card:after{content:"تعليمي • غير حكومي";position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:bold;letter-spacing:1px;color:#0b64700c;transform:rotate(-24deg);pointer-events:none}
 .card-head{background:#16435b;color:#fff;text-align:center;padding:2.1mm;border-radius:1.8mm;font-size:11px;font-weight:bold;position:relative;z-index:1;letter-spacing:.2px}
-.card-sub{font-size:7px;text-align:center;margin:1.5mm 0;color:#607783;position:relative;z-index:1}
-.front-content{display:flex;gap:2.5mm;position:relative;z-index:1;direction:ltr;margin-top:1mm}
+.card-sub{font-size:7px;text-align:center;margin:1mm 0;color:#607783;position:relative;z-index:1}
+.front-masthead{height:13mm;display:grid;grid-template-columns:1fr 17mm 1fr;align-items:center;gap:1mm;position:relative;z-index:1;direction:rtl}
+.masthead-copy{text-align:right;line-height:1.45;font-size:8px;font-weight:bold;color:#263943}
+.masthead-copy strong{display:block;font-size:10px;color:#182e3a}
+.masthead-copy small{display:block;font-size:6.5px;font-weight:normal}
+.masthead-mark{width:16mm;height:12mm;display:grid;place-items:center}
+.masthead-mark svg{width:100%;height:100%}
+.front-content{display:flex;gap:2.5mm;position:relative;z-index:1;direction:ltr;margin-top:.5mm}
 .photo-frame{width:24mm;height:29mm;flex:0 0 24mm;border:1px solid #90a9ae;border-radius:1.4mm;background:#e1eeeb;overflow:hidden;display:grid;place-items:center;font-size:8px;color:#607783}
 .photo-frame img{width:100%;height:100%;object-fit:cover}
 .details{flex:1;min-width:0;font-size:8.3px;line-height:1.65;direction:rtl;text-align:right}
@@ -66,7 +72,17 @@ button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;backgroun
 <section class="box preview-box"><h3 class="preview-heading">معاينة الوجه الأمامي والخلفي</h3>
 <div class="card-pair">
 <article class="demo-card" id="frontCard">
-<div class="card-head">بطاقة تعريف تعليمية</div><div class="card-sub">مشروع تخرج • نموذج غير حكومي • SAMPLE ONLY</div>
+<div class="front-masthead">
+<div class="masthead-copy"><strong>الجمهورية النموذجية</strong>الإدارة التعليمية<small>قسم النماذج والتطبيقات</small><small>بطاقة تعريف شخصية تعليمية</small></div>
+<div class="masthead-mark" aria-label="شعار طائر زخرفي تعليمي">
+<svg viewBox="0 0 160 110" role="img" aria-hidden="true">
+<path d="M78 55 C55 20 25 12 5 17 C22 31 31 48 52 55 C31 57 19 69 12 82 C38 79 59 70 78 61 C97 70 119 79 148 82 C139 67 126 57 107 55 C130 46 140 31 155 17 C128 12 101 23 82 55Z" fill="#c99a42" stroke="#80602b" stroke-width="3"/>
+<path d="M80 24 C69 35 67 52 80 72 C93 52 91 35 80 24Z" fill="#2c7580" stroke="#174b58" stroke-width="2"/>
+<circle cx="80" cy="39" r="5" fill="#f2df9c"/><path d="M80 72 L69 92 L80 86 L91 92Z" fill="#a74a42"/>
+<path d="M25 34 L60 49 M18 49 L55 59 M135 34 L100 49 M142 49 L105 59" stroke="#f4e4b8" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+<div class="masthead-copy" style="text-align:left"><strong>بطاقة شخصية</strong>نموذج مشروع تخرج<small>للتدريب والعرض فقط</small><small>غير صالحة للإثبات</small></div>
+</div>
 <div class="front-content"><div class="photo-frame"><img id="cphoto" alt="الصورة الشخصية" class="hidden"><span id="photoPlaceholder">الصورة الشخصية</span></div>
 <div class="details">
 <p class="detail"><span>الرقم التجريبي:</span><b id="cnum">—</b></p>
@@ -75,7 +91,7 @@ button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;backgroun
 <p class="detail"><span>مكان الميلاد:</span><b id="cplace">—</b></p>
 <p class="detail"><span>الوظيفة:</span><b id="cjob">—</b></p>
 <p class="detail"><span>فصيلة الدم:</span><b id="cblood">—</b></p>
-</div></div><span class="front-code" aria-hidden="true"></span><span class="demo-tag">تعليمي فقط — غير حكومي</span>
+</div></div><span class="front-code" aria-hidden="true"></span><span class="demo-tag">غير صحيحة — لأغراض تعليمية فقط</span>
 </article>
 <article class="demo-card" id="backCard">
 <div class="card-head">معلومات البطاقة التعليمية — الخلف</div><div class="card-sub">بيانات نموذجية لأغراض العرض والتدريب فقط</div>
@@ -84,7 +100,7 @@ button{border:0;border-radius:9px;padding:11px 15px;margin:8px 4px 0 0;backgroun
 <div class="back-row"><span>تاريخ الإصدار:</span><b id="cissue">—</b></div>
 <div class="back-row"><span>تاريخ الانتهاء:</span><b id="cexpiry">—</b></div>
 <div class="back-row"><span>نوع البطاقة:</span><b>بطاقة مشروع تخرج — غير حكومية</b></div>
-<div class="barcode"></div><div class="back-note">DEMO ONLY • NOT OFFICIAL • لا تستخدم كوثيقة إثبات</div>
+<div class="barcode"></div><div class="back-note">غير صحيحة — لأغراض تعليمية فقط</div>
 </div><span class="demo-tag">نسخة تعليمية فقط</span>
 </article>
 </div>
