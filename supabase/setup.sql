@@ -17,6 +17,11 @@ create table if not exists public.demo_cards (
   unique (user_id, card_number)
 );
 
+-- Explicit Data API privileges: signed-in users only. RLS below limits them to their own rows.
+grant usage on schema public to authenticated;
+revoke all on table public.demo_cards from anon;
+grant select, insert, update, delete on table public.demo_cards to authenticated;
+
 alter table public.demo_cards enable row level security;
 
 drop policy if exists "Users read their own demo cards" on public.demo_cards;
